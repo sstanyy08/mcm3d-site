@@ -1,0 +1,21 @@
+{
+  "title": "Latest 3D Renderings",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": true,
+  "order": 1,
+  "gallery": [
+    {
+      "src": "/uploads/3.jpg",
+      "alt": "Exterior renderings"
+    },
+    {
+      "src": "/uploads/2.jpg",
+      "alt": "Exterior renderings"
+    },
+    {
+      "src": "/uploads/1.jpg",
+      "alt": "Exterior renderings"
+    }
+  ]
+}
