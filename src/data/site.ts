@@ -62,7 +62,7 @@ export const services = [
 ];
 
 export const heroSlides = [
-  { src: '/renders/exterior/rld-altima-exterior-03-lg.webp', label: 'RLD Altima' },
+  { src: '/renders/exterior/navins-aum-griha-exterior-03-lg.webp', label: 'Navins Aum Griha' },
   { src: '/renders/exterior/raunaq-liverpool-exterior-07-lg.webp', label: 'Raunaq Liverpool' },
   { src: '/renders/exterior/sameera-estates-exterior-02-lg.webp', label: 'Sameera Estates' },
   { src: '/renders/exterior/sidharth-solitaire-exterior-03-lg.webp', label: 'Sidharth Solitaire' },
