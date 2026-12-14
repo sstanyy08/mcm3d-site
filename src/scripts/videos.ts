@@ -1,6 +1,6 @@
 // Walkthrough videos = the saved list in src/data/videos.json
 // + anything new on the YouTube channel (read from its public feed at build time).
-// The site rebuilds every day, so a newly published public video appears within ~24 hours.
+// A daily check (netlify/functions/daily-rebuild.mjs) rebuilds the site when a new public video appears.
 import data from '../data/videos.json';
 
 export type Video = { id: string; title: string; date: string; seconds?: number; project?: string; hidden?: boolean; auto?: boolean };
