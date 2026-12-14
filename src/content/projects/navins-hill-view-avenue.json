@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 53,
+  "order": 190,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,42 +14,42 @@
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-01-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-hiil-view-avenue-exterior-02-lg.webp",
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-02-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-hiil-view-avenue-exterior-03-lg.webp",
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-03-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 3 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-hiil-view-avenue-exterior-04-lg.webp",
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-04-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 4 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-hiil-view-avenue-exterior-05-lg.webp",
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-05-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 5 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-hiil-view-avenue-exterior-06-lg.webp",
       "thumb": "/renders/exterior/navins-hiil-view-avenue-exterior-06-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Hill View Avenue exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Hill View Avenue exterior render 6 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

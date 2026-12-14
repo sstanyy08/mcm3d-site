@@ -5,7 +5,7 @@
   "location": "New York",
   "category": "Exterior",
   "featured": true,
-  "order": 5,
+  "order": 50,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,35 +14,35 @@
       "thumb": "/renders/exterior/newyork-architect-exterior-04-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "New York Skyline Studies exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "New York Skyline Studies exterior render 4 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/newyork-architect-exterior-01-lg.webp",
       "thumb": "/renders/exterior/newyork-architect-exterior-01-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "New York Skyline Studies exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "New York Skyline Studies exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/newyork-architect-exterior-02-lg.webp",
       "thumb": "/renders/exterior/newyork-architect-exterior-02-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "New York Skyline Studies exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "New York Skyline Studies exterior render 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/newyork-architect-exterior-03-lg.webp",
       "thumb": "/renders/exterior/newyork-architect-exterior-03-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "New York Skyline Studies exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "New York Skyline Studies exterior render 3 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/newyork-architect-exterior-05-lg.webp",
       "thumb": "/renders/exterior/newyork-architect-exterior-05-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "New York Skyline Studies exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "New York Skyline Studies exterior render 5 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

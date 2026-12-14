@@ -1,9 +1,24 @@
 {
-  "category": "Walkthrough",
+  "category": "Exterior",
   "featured": false,
-  "order": 72,
+  "order": 320,
   "youtube": "",
-  "gallery": [],
+  "gallery": [
+    {
+      "src": "/renders/exterior/first-city-harmony-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/first-city-harmony-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "First City Harmony, Nagpur — aerial view of the towers, 3D render by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/first-city-harmony-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/first-city-harmony-exterior-02-sm.webp",
+      "width": 1500,
+      "height": 844,
+      "alt": "First City Harmony — landscaped kids play area between the towers, 3D render by MCM3D"
+    }
+  ],
   "title": "First City Harmony",
   "developer": "IJM India",
   "type": "Residential",

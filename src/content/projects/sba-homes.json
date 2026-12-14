@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 32,
+  "order": 240,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,7 +14,7 @@
       "thumb": "/renders/exterior/sba-homes-exterior-01-sm.webp",
       "width": 2000,
       "height": 1125,
-      "alt": "SBA Homes exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "SBA Homes exterior render 1 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

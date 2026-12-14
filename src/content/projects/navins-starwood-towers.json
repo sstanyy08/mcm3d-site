@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 31,
+  "order": 200,
   "youtube": "",
   "summary": "Navins Starwood Towers is a large high-rise residential community in Chennai. MCM3D created the 3D walkthrough and a full set of aerial, amenity and twilight renders.",
   "gallery": [
@@ -14,56 +14,56 @@
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-07-sm.webp",
       "width": 1080,
       "height": 1350,
-      "alt": "Navins Starwood Towers exterior render 9 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 9 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-01-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-01-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Navins Starwood Towers exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 3 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-aerial-01-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-aerial-01-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers aerial view 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers aerial view 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-02-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-02-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 4 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-03-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-03-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 5 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-04-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-04-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 6 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-05-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-05-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers exterior render 7 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 7 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/navins-starwood-towers-exterior-06-lg.webp",
       "thumb": "/renders/exterior/navins-starwood-towers-exterior-06-sm.webp",
       "width": 1500,
       "height": 844,
-      "alt": "Navins Starwood Towers exterior render 8 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Starwood Towers exterior render 8 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

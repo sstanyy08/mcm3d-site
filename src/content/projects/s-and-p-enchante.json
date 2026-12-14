@@ -1,11 +1,11 @@
 {
-  "title": "S&P Enchant\u00e9",
+  "title": "S&P Enchanté",
   "developer": "S&P Living Spaces",
   "type": "Row villas",
   "location": "Chennai",
   "category": "Exterior",
   "featured": true,
-  "order": 7,
+  "order": 70,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,21 +14,21 @@
       "thumb": "/renders/exterior/sandp-enchante-exterior-01-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "S&P Enchant\u00e9 exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "S&P Enchanté exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sandp-enchante-exterior-02-lg.webp",
       "thumb": "/renders/exterior/sandp-enchante-exterior-02-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "S&P Enchant\u00e9 exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "S&P Enchanté exterior render 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sandp-enchante-exterior-03-lg.webp",
       "thumb": "/renders/exterior/sandp-enchante-exterior-03-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "S&P Enchant\u00e9 exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "S&P Enchanté exterior render 3 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

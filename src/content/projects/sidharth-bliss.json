@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": true,
-  "order": 2,
+  "order": 20,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,42 +14,42 @@
       "thumb": "/renders/exterior/sidharth-bliss-exterior-05-sm.webp",
       "width": 2000,
       "height": 1125,
-      "alt": "Sidharth Bliss exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 5 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sidharth-bliss-exterior-01-lg.webp",
       "thumb": "/renders/exterior/sidharth-bliss-exterior-01-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Sidharth Bliss exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sidharth-bliss-exterior-02-lg.webp",
       "thumb": "/renders/exterior/sidharth-bliss-exterior-02-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Sidharth Bliss exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sidharth-bliss-exterior-03-lg.webp",
       "thumb": "/renders/exterior/sidharth-bliss-exterior-03-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Sidharth Bliss exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 3 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sidharth-bliss-exterior-04-lg.webp",
       "thumb": "/renders/exterior/sidharth-bliss-exterior-04-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Sidharth Bliss exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 4 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sidharth-bliss-exterior-06-lg.webp",
       "thumb": "/renders/exterior/sidharth-bliss-exterior-06-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Sidharth Bliss exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Sidharth Bliss exterior render 6 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

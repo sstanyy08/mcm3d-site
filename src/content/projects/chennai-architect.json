@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 30,
+  "order": 80,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,28 +14,28 @@
       "thumb": "/renders/exterior/chennai-architect-exterior-01-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "Architect Collaborations, Chennai exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Architect Collaborations, Chennai exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/chennai-architect-exterior-02-lg.webp",
       "thumb": "/renders/exterior/chennai-architect-exterior-02-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "Architect Collaborations, Chennai exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Architect Collaborations, Chennai exterior render 2 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/chennai-architect-exterior-03-lg.webp",
       "thumb": "/renders/exterior/chennai-architect-exterior-03-sm.webp",
       "width": 1920,
       "height": 1080,
-      "alt": "Architect Collaborations, Chennai exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Architect Collaborations, Chennai exterior render 3 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/chennai-architect-exterior-04-lg.webp",
       "thumb": "/renders/exterior/chennai-architect-exterior-04-sm.webp",
       "width": 2000,
       "height": 1116,
-      "alt": "Architect Collaborations, Chennai exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Architect Collaborations, Chennai exterior render 4 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

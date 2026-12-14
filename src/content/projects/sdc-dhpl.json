@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 53,
+  "order": 120,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,14 +14,14 @@
       "thumb": "/renders/exterior/sdc-dhpl-exterior-01-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "SDC Twin Towers exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "SDC Twin Towers exterior render 1 – 3D architectural visualisation by MCM3D"
     },
     {
       "src": "/renders/exterior/sdc-dhpl-exterior-02-lg.webp",
       "thumb": "/renders/exterior/sdc-dhpl-exterior-02-sm.webp",
       "width": 2000,
       "height": 2500,
-      "alt": "SDC Twin Towers exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "SDC Twin Towers exterior render 2 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

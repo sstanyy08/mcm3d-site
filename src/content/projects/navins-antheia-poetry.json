@@ -5,7 +5,7 @@
   "location": "Chennai",
   "category": "Exterior",
   "featured": false,
-  "order": 30,
+  "order": 90,
   "youtube": "",
   "summary": "",
   "gallery": [
@@ -14,7 +14,7 @@
       "thumb": "/renders/exterior/navins-antheia-poetry-exterior-01-sm.webp",
       "width": 2000,
       "height": 1125,
-      "alt": "Navins Antheia Poetry exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "Navins Antheia Poetry exterior render 1 – 3D architectural visualisation by MCM3D"
     }
   ]
 }

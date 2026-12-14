@@ -1,20 +1,20 @@
 {
-  "title": "IJM First City",
+  "title": "First City",
   "developer": "IJM India",
-  "type": "Township",
+  "type": "Residential township",
   "location": "Mihan, Nagpur",
   "category": "Exterior",
   "featured": false,
-  "order": 56,
+  "order": 350,
   "youtube": "",
-  "summary": "First City in Mihan, Nagpur, is a township by IJM India. MCM3D has visualised several phases, including Harmony and Symphony, with walkthroughs and aerial renders.",
+  "summary": "First City in Mihan, Nagpur, is a residential township by IJM India. MCM3D has visualised several of its phases, including Symphony and Harmony, with 3D walkthroughs, teaser films and aerial renders.",
   "gallery": [
     {
       "src": "/renders/exterior/ijm-first-city-nagpur-exterior-01-lg.webp",
       "thumb": "/renders/exterior/ijm-first-city-nagpur-exterior-01-sm.webp",
       "width": 1280,
       "height": 720,
-      "alt": "IJM First City exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+      "alt": "First City, Nagpur — aerial twilight render by MCM3D"
     }
   ]
 }
