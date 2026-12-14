@@ -1,8 +1,13 @@
 {
+  "title": "First City Nagpur - Harmony",
+  "developer": "IJM India",
+  "type": "Residential",
+  "location": "Mihan, Nagpur",
   "category": "Exterior",
   "featured": false,
   "order": 320,
   "youtube": "",
+  "summary": "Harmony is a residential project in First City, Mihan, Nagpur, by IJM India Infrastructure. MCM3D produced its 3D walkthrough.",
   "gallery": [
     {
       "src": "/renders/exterior/first-city-harmony-exterior-01-lg.webp",
@@ -18,10 +23,5 @@
       "height": 844,
       "alt": "First City Harmony — landscaped kids play area between the towers, 3D render by MCM3D"
     }
-  ],
-  "title": "First City Harmony",
-  "developer": "IJM India",
-  "type": "Residential",
-  "location": "Mihan, Nagpur",
-  "summary": "Harmony is a residential project in First City, Mihan, Nagpur, by IJM India Infrastructure. MCM3D produced its 3D walkthrough."
+  ]
 }
