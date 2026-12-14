@@ -1,0 +1,34 @@
+{
+  "title": "Landmark Group Towers",
+  "developer": "Landmark Group",
+  "type": "Commercial",
+  "location": "",
+  "category": "Exterior",
+  "featured": false,
+  "order": 58,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/landmark-groups-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/landmark-groups-exterior-01-sm.webp",
+      "width": 1200,
+      "height": 1500,
+      "alt": "Landmark Group Towers exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/landmark-groups-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/landmark-groups-exterior-02-sm.webp",
+      "width": 2000,
+      "height": 2500,
+      "alt": "Landmark Group Towers exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/landmark-groups-exterior-03-lg.webp",
+      "thumb": "/renders/exterior/landmark-groups-exterior-03-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Landmark Group Towers exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

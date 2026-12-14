@@ -1,0 +1,17 @@
+---
+import { site } from '../data/site';
+interface Props { heading?: string }
+const { heading = 'Launching a project? Let buyers see it first.' } = Astro.props;
+---
+<section class="cta">
+  <div class="wrap cta-inner reveal">
+    <p class="eyebrow">Start a project</p>
+    <h2 class="display">{heading}</h2>
+    <p class="lead muted">Share your drawings.</p>
+    <div class="cta-actions">
+      <a class="btn" href="/contact/">Request a quote</a>
+      <a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp us</a>
+      <a class="btn btn-ghost" href={site.phoneHref}>{site.phone}</a>
+    </div>
+  </div>
+</section>

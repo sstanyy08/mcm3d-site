@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import gallery from '../data/gallery.json';
+import { img } from '../scripts/img';
+import { byRank, rank } from '../scripts/rank';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const ext = projects.flatMap((p) => p.data.gallery.map((g) => ({ cat: 'exterior', src: img(g.src, 2000), thumb: g.thumb ?? img(g.src, 900), alt: g.alt, w: g.width ?? 1600, h: g.height ?? 900 })));
+const rest = gallery.map((g) => ({ cat: g.cat, src: g.src, thumb: g.thumb, alt: g.alt, w: g.width, h: g.height }));
+// order: new cube logo → red 3D logo → original MCM logo, exteriors before interiors within each group
+const extS = byRank(ext), intS = byRank(rest.filter((r) => r.cat === 'interior')), plans = rest.filter((r) => r.cat === 'plans');
+const tier = (t: number) => [...extS.filter((g) => rank(g.src) === t), ...intS.filter((g) => rank(g.src) === t)];
+const items = [...tier(0), ...tier(1), ...tier(2), ...plans];
+const counts = { all: items.length, exterior: ext.length, interior: rest.filter((r) => r.cat === 'interior').length, plans: rest.filter((r) => r.cat === 'plans').length };
+---
+<Base title="3D Rendering Portfolio: Exterior, Interior & Floor Plans | MCM3D Chennai" description={`Browse ${items.length}+ photoreal 3D exterior renders, interior renders and 2D/3D floor plans created by MCM3D Archviz Studio for real estate developers and architects.`}>
+  <section class="section wrap page-top">
+    <p class="eyebrow">Portfolio</p>
+    <h1 class="display">The <em>render</em> library</h1>
+    <p class="lead muted">Exteriors, interiors and plans from across our projects. Tap any image to view it full screen.</p>
+    <div class="filters" role="group" aria-label="Filter portfolio">
+      <button class="chip-btn" aria-pressed="true" data-filter="all">All <small>{counts.all}</small></button>
+      <button class="chip-btn" aria-pressed="false" data-filter="exterior">Exteriors <small>{counts.exterior}</small></button>
+      <button class="chip-btn" aria-pressed="false" data-filter="interior">Interiors <small>{counts.interior}</small></button>
+      <button class="chip-btn" aria-pressed="false" data-filter="plans">2D &amp; 3D plans <small>{counts.plans}</small></button>
+    </div>
+  </section>
+  <section class="wrap">
+    <div class="masonry" data-lightbox-group data-filterable>
+      {items.map((g) => (
+        <button class:list={["m-item", { tall: g.h > g.w }]} data-cat={g.cat} data-full={g.src} data-cap={g.alt}><img src={g.thumb} alt={g.alt} loading="lazy" width={g.w} height={g.h} /></button>
+      ))}
+    </div>
+  </section>
+  <CTA />
+</Base>

@@ -1,0 +1,80 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Video from '../../components/Video.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTA from '../../components/CTA.astro';
+import { site } from '../../data/site';
+import { img } from '../../scripts/img';
+import { getVideos, videoSchema } from '../../scripts/videos';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  const vids = await getVideos(all.map((p) => ({ id: p.id, title: p.data.title })));
+  const firstVid = (id: string) => vids.find((v) => v.project === id)?.id ?? '';
+  return all.map((p, i) => {
+    const more = [1, 2, 3].map((k) => all[(i + k) % all.length]);
+    return { params: { slug: p.id }, props: { p, more, moreVids: more.map((m) => firstVid(m.id)), videos: vids.filter((v) => v.project === p.id || v.id === p.data.youtube) } };
+  });
+}
+const { p, more, moreVids, videos } = Astro.props;
+const d = p.data;
+const hasVideo = videos.length > 0;
+const cover = d.gallery[0];
+const heroSrc = cover ? img(cover.src, 2000) : `https://i.ytimg.com/vi/${videos[0]?.id}/maxresdefault.jpg`;
+const what = [hasVideo && '3D walkthrough animation', d.gallery.length && `${d.gallery.length} photoreal exterior render${d.gallery.length > 1 ? 's' : ''}`].filter(Boolean).join(' and ');
+const summary = d.summary || `${d.title}${d.developer ? ` by ${d.developer}` : ''} is a ${d.type.toLowerCase()} project${d.location ? ` in ${d.location}` : ''}. MCM3D created ${what || 'architectural visualisation'} to support its design approvals and sales launch.`;
+const title = `${d.title}${d.location ? `, ${d.location}` : ''} | 3D ${hasVideo ? 'Walkthrough' : ''}${hasVideo && d.gallery.length ? ' & ' : ''}${d.gallery.length ? 'Renders' : ''} by MCM3D`;
+const schema: any[] = [
+  {
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: `${d.title} — architectural visualisation`,
+    creator: { '@id': `${site.url}/#business` }, description: summary,
+    image: d.gallery.slice(0, 6).map((g) => new URL(g.src, site.url).href),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${site.url}/projects/` },
+      { '@type': 'ListItem', position: 3, name: d.title, item: `${site.url}/projects/${p.id}/` },
+    ],
+  },
+];
+videos.forEach((v) => schema.push(videoSchema(v, summary)));
+---
+<Base title={title} description={summary.slice(0, 158)} image={cover?.src} schema={schema}>
+  <section class="page-hero">
+    <img class="page-hero-img" data-fallback={!cover && videos[0] ? `https://i.ytimg.com/vi/${videos[0].id}/hqdefault.jpg` : undefined} src={heroSrc} srcset={heroSrc.endsWith('-lg.webp') ? `${heroSrc.replace('-lg.webp', '-sm.webp')} 720w, ${heroSrc} 2000w` : undefined} sizes="100vw" alt={cover?.alt ?? d.title} width="2000" height="1125" fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="wrap page-hero-content">
+      <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/projects/">Projects</a> / <span>{d.title}</span></nav>
+      <h1 class="display">{d.title}</h1>
+      <dl class="facts">
+        {d.developer && <div><dt>Client</dt><dd>{d.developer}</dd></div>}
+        {d.type && <div><dt>Type</dt><dd>{d.type}</dd></div>}
+        {d.location && <div><dt>Location</dt><dd>{d.location}</dd></div>}
+        <div><dt>Scope</dt><dd>{[hasVideo && '3D walkthrough', d.gallery.length && 'Exterior renders'].filter(Boolean).join(', ')}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section wrap narrow"><p class="lead reveal">{summary}</p></section>
+
+  {videos.map((v, i) => <section class="wrap reveal" style="margin-bottom:1.5rem"><Video id={v.id} title={v.title} large={i === 0} /></section>)}
+
+  {d.gallery.length > 0 && (
+    <section class="section wrap">
+      <div class="masonry" data-lightbox-group>
+        {d.gallery.map((g) => (
+          <button class:list={["m-item", "reveal", { tall: (g.height ?? 0) > (g.width ?? 1) }]} data-full={img(g.src, 2000)} data-cap={g.alt}><img src={g.thumb ?? img(g.src, 900)} alt={g.alt} loading="lazy" width={g.width ?? 1600} height={g.height ?? 900} /></button>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap">
+    <h2 class="h3">More projects</h2>
+    <div class="pgrid">{more.map((m, k) => <ProjectCard project={m} video={moreVids[k]} />)}</div>
+  </section>
+  <CTA heading="Want your project to look like this?" />
+</Base>

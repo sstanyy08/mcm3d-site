@@ -1,0 +1,62 @@
+{
+  "title": "Navins Aum Griha",
+  "developer": "Navins",
+  "type": "Residential with terrace landscape",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": true,
+  "order": 6,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-07-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-07-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Navins Aum Griha exterior render 7 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-04-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-04-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Navins Aum Griha exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-06-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-06-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Navins Aum Griha exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-01-sm.webp",
+      "width": 1920,
+      "height": 2400,
+      "alt": "Navins Aum Griha exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-02-sm.webp",
+      "width": 1920,
+      "height": 2400,
+      "alt": "Navins Aum Griha exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-03-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-03-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Navins Aum Griha exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/navins-aum-griha-exterior-05-lg.webp",
+      "thumb": "/renders/exterior/navins-aum-griha-exterior-05-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Navins Aum Griha exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

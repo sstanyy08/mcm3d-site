@@ -1,0 +1,40 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import { getVideos, videoSchema } from '../scripts/videos';
+
+const projects = await getCollection('projects');
+const vids = await getVideos(projects.map((p) => ({ id: p.id, title: p.data.title })));
+const reel = vids.find((v) => v.id === site.showreel.id);
+const rest = vids.filter((v) => v.id !== site.showreel.id);
+const hasPage = (slug?: string) => !!slug && projects.some((p) => p.id === slug);
+const schema = vids.map((v) => videoSchema(v));
+const fmt = (s?: number) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '');
+const year = (d: string) => d.slice(0, 4);
+---
+<Base title="3D Walkthrough Videos | Real Estate Animation Portfolio | MCM3D Chennai" description={`Watch ${vids.length} cinematic 3D architectural walkthroughs for Raunaq, Navins, DRA, Sidharth Housing, IJM First City and more, by MCM3D Archviz Studio, Chennai.`} schema={schema}>
+  <section class="section wrap page-top">
+    <p class="eyebrow">Walkthroughs</p>
+    <h1 class="display">3D walkthrough <em>films</em></h1>
+    <p class="lead muted">{vids.length} cinematic tours of homes, communities and hotels, made before they were built. New films from our YouTube channel appear here automatically.</p>
+  </section>
+  <section class="wrap">
+    {reel && <Video id={reel.id} title={site.showreel.title} large />}
+    <div class="video-grid">
+      {rest.map((v) => (
+        <div class="reveal">
+          <Video id={v.id} title={v.title} />
+          <p class="vmeta small muted">
+            <span>{year(v.date)}{v.seconds ? ` · ${fmt(v.seconds)}` : ''}</span>
+            {hasPage(v.project) && <a class="link small" href={`/projects/${v.project}/`}>Project details →</a>}
+          </p>
+        </div>
+      ))}
+    </div>
+    <p class="center"><a class="btn btn-ghost" href={site.social.youtube} target="_blank" rel="noopener">Subscribe on YouTube</a></p>
+  </section>
+  <CTA heading="Need a walkthrough for your next launch?" />
+</Base>

@@ -1,0 +1,20 @@
+{
+  "category": "Walkthrough",
+  "featured": false,
+  "order": 71,
+  "youtube": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/navins-starwood-towers-cedar-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/navins-starwood-towers-cedar-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "Navins Cedar exterior render \u2013 3D architectural visualisation by MCM3D"
+    }
+  ],
+  "title": "Navins Cedar",
+  "developer": "Navins",
+  "type": "Residential",
+  "location": "Chennai",
+  "summary": "The Navins Cedar walkthrough blends real drone footage of the site with 3D compositing, placing the proposed building into its actual surroundings."
+}

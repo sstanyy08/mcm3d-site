@@ -1,0 +1,55 @@
+{
+  "title": "DRA Infinique",
+  "developer": "DRA Homes",
+  "type": "High-rise residential",
+  "location": "Valasaravakkam, Chennai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 54,
+  "youtube": "",
+  "summary": "DRA Infinique is a high-rise residential project by DRA Homes in Valasaravakkam, Chennai. MCM3D delivered a cheerful, smooth-camera 3D walkthrough covering interiors and exteriors, plus aerial and entrance renders.",
+  "gallery": [
+    {
+      "src": "/renders/exterior/dra-infinique-aerial-view-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-aerial-view-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "DRA Infinique aerial view 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-infinique-entrance-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-entrance-sm.webp",
+      "width": 2000,
+      "height": 1357,
+      "alt": "DRA Infinique entrance 2 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-infinique-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-exterior-02-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "DRA Infinique exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-infinique-exterior-04-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-exterior-04-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "DRA Infinique exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-infinique-exterior-05-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-exterior-05-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "DRA Infinique exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-infinique-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/dra-infinique-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "DRA Infinique exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

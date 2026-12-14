@@ -1,0 +1,20 @@
+{
+  "title": "Football Stadium Concept",
+  "developer": "Concept study",
+  "type": "Sports & public",
+  "location": "",
+  "category": "Exterior",
+  "featured": false,
+  "order": 35,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/football-stadium-01-lg.webp",
+      "thumb": "/renders/exterior/football-stadium-01-sm.webp",
+      "width": 2000,
+      "height": 2500,
+      "alt": "Football Stadium Concept exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

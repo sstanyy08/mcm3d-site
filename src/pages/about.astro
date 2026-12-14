@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import { site } from '../data/site';
+import clients from '../data/clients.json';
+---
+<Base title="About MCM3D Archviz Studio | Architectural Visualisation Team in Chennai" description="MCM3D (Mind Curves Media) is an architectural visualisation studio in Adyar, Chennai. 92+ projects for 40+ developers and architects.">
+  <section class="section wrap page-top two-col">
+    <div>
+      <p class="eyebrow">The studio</p>
+      <h1 class="display">An ArchViz studio with a <em>cinematographer's eye</em></h1>
+    </div>
+    <div class="prose">
+      <p class="lead">MCM3D Archviz Studio, founded as Mind Curves Media, began work on 5 February 2018 in Chennai. Today our studio brings together 3D visualisers, modellers, post-production artists and editors.</p>
+      <p>We work with real estate developers and architects who want their projects to be understood and desired before construction begins. That means treating every render like a frame from a film: deliberate composition, honest materials and light that tells you the time of day.</p>
+      <p>From our studio in Adyar we have visualised {site.stats.projects}+ projects for {site.stats.clients}+ clients, from Chennai apartment communities and villa enclaves to townships in Nagpur and towers for architects in Dubai and New York.</p>
+    </div>
+  </section>
+  <section class="wrap about-img reveal"><img src="/renders/exterior/sameera-estates-exterior-01-lg.webp" alt="Sameera Estates sunset render by MCM3D" loading="lazy" width="2000" height="1125" /></section>
+  <section class="section wrap">
+    <div class="values">
+      <div class="reveal"><h2 class="h4">Light first</h2><p class="muted">We plan lighting before anything else. It decides how a building feels.</p></div>
+      <div class="reveal"><h2 class="h4">Accurate to the drawing</h2><p class="muted">Every render is built from your drawings, so what buyers see is what gets built.</p></div>
+      <div class="reveal"><h2 class="h4">On time for launch</h2><p class="muted">Storyboards and previews keep changes early and delivery dates fixed.</p></div>
+    </div>
+  </section>
+  <section class="section wrap">
+    <h2 class="h3" id="clients">Clients &amp; projects</h2>
+    <div class="logo-grid">{clients.map((c) => <span class="logo-tile"><img src={c.src} alt={c.name} loading="lazy" width={c.w} height={c.h} style={`--dh:${c.dh}px`} /></span>)}</div>
+  </section>
+  <CTA />
+</Base>

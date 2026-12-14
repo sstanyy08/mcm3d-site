@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, services } from '../data/site';
+---
+<Base title="Contact MCM3D | 3D Rendering & Walkthrough Quote, Chennai" description="Request a quote for 3D walkthroughs, exterior and interior renders or floor plans. MCM3D Archviz Studio, Canal Bank Road, Adyar, Chennai. Call +91 63817 61793.">
+  <section class="section wrap page-top two-col contact">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h1 class="display">Tell us about <em>your project</em></h1>
+      <p class="lead muted">Share your drawings.</p>
+      <dl class="contact-list">
+        <div><dt>Call</dt><dd><a href={site.phoneHref}>{site.phone}</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={site.whatsapp} target="_blank" rel="noopener">Message us</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Studio</dt><dd>{site.address.street},<br />{site.address.city} – {site.address.postal}</dd></div>
+      </dl>
+      <div class="map">
+        <iframe title="MCM3D studio location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=41%2F46+Canal+Bank+Road+Gandhinagar+Adyar+Chennai+600020&output=embed"></iframe>
+      </div>
+    </div>
+    <form class="form card" name="enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website">
+      <input type="hidden" name="form-name" value="enquiry" />
+      <input type="hidden" name="subject" value="New quote request from mcm3d.co.in" />
+      <p hidden><label>Leave empty <input name="company-website" /></label></p>
+      <label>Name<input name="name" required autocomplete="name" /></label>
+      <label>Company<input name="company" autocomplete="organization" /></label>
+      <div class="row2">
+        <label>Phone / WhatsApp<input name="phone" type="tel" required autocomplete="tel" /></label>
+        <label>Email<input name="email" type="email" autocomplete="email" /></label>
+      </div>
+      <fieldset>
+        <legend>What do you need?</legend>
+        <div class="checks">{services.map((s) => <label class="check"><input type="checkbox" name="services" value={s.title} /> {s.short}</label>)}</div>
+      </fieldset>
+      <label>Project details<textarea name="message" rows="5" placeholder="Project type, location, number of views or film length, launch date…"></textarea></label>
+      <button class="btn btn-block" type="submit">Send enquiry</button>
+      <p class="small muted">Prefer to talk? Call <a href={site.phoneHref}>{site.phone}</a>.</p>
+    </form>
+  </section>
+</Base>

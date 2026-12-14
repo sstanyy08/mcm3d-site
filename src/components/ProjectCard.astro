@@ -1,0 +1,16 @@
+---
+import { img } from '../scripts/img';
+interface Props { project: any; video?: string }
+const { project, video = '' } = Astro.props;
+const d = project.data;
+const vid = video || d.youtube;
+const cover = d.gallery[0];
+const thumb = cover ? (cover.thumb ?? img(cover.src, 720)) : `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`;
+---
+<a class="pcard reveal" href={`/projects/${project.id}/`}>
+  <div class="pcard-img">{vid && <span class="tag">▶ Walkthrough</span>}<img src={thumb} alt={cover?.alt ?? d.title} loading="lazy" width="720" height="480" /></div>
+  <div class="pcard-meta">
+    <h3>{d.title}</h3>
+    <p>{[d.type, d.location].filter(Boolean).join(' · ')}</p>
+  </div>
+</a>

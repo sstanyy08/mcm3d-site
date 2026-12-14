@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import { services } from '../data/site';
+---
+<Base title="3D Architectural Visualisation Services in Chennai | MCM3D" description="3D walkthrough animation, exterior and interior rendering and 2D/3D floor plans for real estate developers and architects, from MCM3D Archviz Studio in Chennai.">
+  <section class="section wrap page-top">
+    <p class="eyebrow">Services</p>
+    <h1 class="display">Architectural visualisation, <em>end to end</em></h1>
+    <p class="lead muted">One studio for every visual your project needs, from the first approval render to the launch-day film.</p>
+  </section>
+  <section class="wrap svc-list">
+    {services.map((s, i) => (
+      <a class="svc-row reveal" href={`/${s.slug}/`}>
+        <img src={s.hero.replace('-lg.webp', '-sm.webp')} alt="" loading="lazy" width="720" height="480" />
+        <div><span class="svc-n">0{i + 1}</span><h2>{s.title}</h2><p class="muted">{s.blurb}</p><span class="link">Explore →</span></div>
+      </a>
+    ))}
+  </section>
+  <CTA />
+</Base>

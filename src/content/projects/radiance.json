@@ -1,0 +1,20 @@
+{
+  "title": "Radiance Residences",
+  "developer": "Radiance Realty",
+  "type": "Villas",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 36,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/radiance-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/radiance-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "Radiance Residences exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+---
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="/"><img src="/brand/mark.webp" width="40" height="40" alt="" /><span>MCM3D <em>Archviz Studio</em></span></a>
+      <p class="muted small">A Chennai architectural visualisation studio crafting 3D walkthroughs and photoreal renders for developers and architects since 2018.</p>
+    </div>
+    <div>
+      <h2 class="foot-h">Services</h2>
+      <ul class="foot-list">{services.map((s) => <li><a href={`/${s.slug}/`}>{s.title}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Studio</h2>
+      <ul class="foot-list">
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/portfolio/">Portfolio</a></li>
+        <li><a href="/walkthroughs/">Walkthroughs</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="foot-h">Visit</h2>
+      <address class="small">
+        {site.address.street},<br />{site.address.city} – {site.address.postal}, {site.address.region}<br />
+        <a href={site.phoneHref}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </address>
+      <div class="socials">
+        <a href={site.social.youtube} target="_blank" rel="noopener">YouTube</a>
+        <a href={site.social.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={site.social.facebook} target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap identity" aria-label="Our identity through the years">
+    <span class="identity-label">Our identity, through the years</span>
+    <ol class="identity-row">
+      <li><span class="chip chip-light"><img src="/brand/logo-2018.webp" alt="Mind Curves Media first logo" width="120" height="47" loading="lazy" /></span><small>Mind Curves Media</small></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="chip"><img src="/brand/logo-v2.webp" alt="MCM 3D second logo" width="44" height="47" loading="lazy" /></span><small>MCM 3D</small></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li><span class="chip"><img src="/brand/logo.webp" alt="MCM3D Archviz Studio current logo" width="38" height="47" loading="lazy" /></span><small>MCM3D Archviz Studio</small></li>
+    </ol>
+  </div>
+
+  <div class="wrap foot-base small muted">
+    <span>© {year} {site.legalName} (MCM3D Archviz Studio). All rights reserved.</span>
+    <span>3D walkthrough &amp; architectural rendering studio in Adyar, Chennai</span>
+  </div>
+</footer>

@@ -1,0 +1,231 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import CTA from '../components/CTA.astro';
+import { site, services, heroSlides } from '../data/site';
+import clients from '../data/clients.json';
+import gallery from '../data/gallery.json';
+import { getVideos } from '../scripts/videos';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured).slice(0, 8);
+const interiors = gallery.filter((g) => g.cat === 'interior');
+const pick = (names: string[]) => names.map((n) => interiors.find((i) => i.src.includes(n))).filter(Boolean) as typeof interiors;
+const mosaic = [
+  pick(['living-room-interior-02', 'bedroom-interior-08', 'spa-interior-01']),
+  pick(['swimming-pool-interior-01', 'restaurant-interior-03', 'lobby-interior-04']),
+  pick(['bedroom-interior-04', 'kitchen-interior-01', 'living-room-interior-01']),
+];
+const allVideos = await getVideos(projects.map((p) => ({ id: p.id, title: p.data.title })));
+const walk = allVideos.filter((v) => v.id !== site.showreel.id).slice(0, 6);
+
+const faqs = [
+  ['How much does a 3D walkthrough cost in Chennai?', 'It depends on the length of the film, the number of interior and exterior scenes, and the amount of landscaping and people in each shot. Send us your drawings and we will share a fixed quote.'],
+  ['How long does a 3D walkthrough take?', 'It depends on the film length and the number of scenes. We confirm a delivery schedule with every quote and plan backwards from your launch date, sharing preview renders at each stage.'],
+  ['What do you need to start?', 'Architectural CAD drawings, elevations, a material or mood reference if you have one, and the launch date you are working towards. We handle modelling, landscaping, lighting, camera, music and post-production.'],
+  ['Do you work with clients outside Chennai?', 'Yes. Alongside Chennai developers and architects, we have delivered projects for clients in Nagpur, Dubai and the United States, working entirely online.'],
+  ['What formats do you deliver in?', 'Walkthroughs in 4K or Full HD for YouTube, websites and LED screens, plus vertical edits for Instagram Reels. Stills are delivered at print resolution for hoardings and brochures.'],
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const videoSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: site.showreel.title,
+  description: 'Showreel of 3D architectural walkthroughs and renderings by MCM3D Archviz Studio, Chennai.',
+  thumbnailUrl: `https://i.ytimg.com/vi/${site.showreel.id}/maxresdefault.jpg`,
+  embedUrl: `https://www.youtube.com/embed/${site.showreel.id}`,
+  contentUrl: `https://www.youtube.com/watch?v=${site.showreel.id}`,
+  uploadDate: '2026-04-10',
+  duration: 'PT1M38S',
+};
+---
+<Base
+  title="3D Walkthrough & Architectural Rendering Studio in Chennai | MCM3D"
+  description="MCM3D is a Chennai 3D architectural visualisation studio creating cinematic 3D walkthrough animations, photoreal exterior & interior renders and floor plans for real estate developers. 92+ projects since 2018."
+  image={heroSlides[0].src}
+  schema={[faqSchema, videoSchema]}
+>
+  <!-- HERO -->
+  <section class="hero" data-hero>
+    <div class="hero-slides" aria-hidden="true">
+      {heroSlides.map((s, i) => (
+        <img src={s.src} srcset={`${s.src.replace('-lg.webp','-sm.webp')} 720w, ${s.src} 2000w`} sizes="100vw" alt="" data-label={s.label} class:list={{ active: i === 0 }} fetchpriority={i === 0 ? 'high' : 'low'} loading={i === 0 ? 'eager' : 'lazy'} width="2000" height="1125" />
+      ))}
+    </div>
+    <div class="hero-shade"></div>
+    <div class="wrap hero-content">
+      <h1>
+        <span class="hero-kicker">3D walkthrough &amp; architectural rendering studio · Chennai</span>
+        <span class="display hero-title" data-split>Architecture, <em>before</em> it exists.</span>
+      </h1>
+      <p class="lead hero-lead">Cinematic walkthroughs and photoreal renders that help developers sell homes before construction begins.</p>
+      <div class="hero-actions">
+        <button class="btn" data-yt={site.showreel.id} data-title={site.showreel.title}>▶ Watch the 2026 showreel</button>
+        <a class="btn btn-ghost" href="/projects/">Explore projects</a>
+      </div>
+    </div>
+    <div class="wrap hero-foot">
+      <span class="scroll-cue" aria-hidden="true">Scroll</span>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats wrap" aria-label="Studio in numbers">
+    <div class="stat reveal"><b data-count={site.stats.projects}>{site.stats.projects}</b><span>+</span><p>Projects visualised</p></div>
+    <div class="stat reveal"><b data-count={site.stats.clients}>{site.stats.clients}</b><span>+</span><p>Developers &amp; architects</p></div>
+  </section>
+
+  <!-- MODEL TO LIGHT: four stages wipe across the same render as you scroll -->
+  <section class="build" data-build aria-labelledby="build-h">
+    <div class="build-pin">
+      <div class="build-media">
+        {[
+          ['1-model', 'White 3D clay model of a curved residential tower in Dubai'],
+          ['2-materials', 'Dubai residential tower with glass, stone and pool materials applied'],
+          ['3-lighting', 'Dubai residential tower lit in daylight above the city and Palm Jumeirah'],
+          ['4-final', 'Final sunset render of the Dubai residential tower by MCM3D'],
+        ].map(([n, alt], i) => (
+          <img class={`stage stage-${i + 1}`} src={`/renders/stages/dubai-${n}.webp`} srcset={`/renders/stages/dubai-${n}-sm.webp 900w, /renders/stages/dubai-${n}.webp 2000w`} sizes="100vw" alt={alt} loading="lazy" width="2000" height="1125" />
+        ))}
+        <span class="wipe-line" aria-hidden="true"></span>
+        <div class="stage-label" aria-hidden="true"><span data-stage-n>01</span><b data-stage-name>Model</b></div>
+      </div>
+      <div class="build-copy wrap">
+        <p class="eyebrow">How a render comes alive</p>
+        <h2 id="build-h" class="display">From drawing<br /><em>to daylight.</em></h2>
+        <ol class="build-steps">
+          <li data-step="0" class="on"><b>01</b> Model. <span>Your CAD drawings rebuilt as a precise 3D model.</span></li>
+          <li data-step="1"><b>02</b> Materials. <span>Stone, glass, timber and landscape, matched to your spec.</span></li>
+          <li data-step="2"><b>03</b> Lighting. <span>Sun studies, twilight and night scenes tuned like a film set.</span></li>
+          <li data-step="3"><b>04</b> Final. <span>Colour grading and finishing touches, so buyers feel at home.</span></li>
+        </ol>
+        <div class="build-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PROJECTS -->
+  <section class="section wrap" aria-labelledby="reel-h">
+    <div class="feat-head reveal">
+      <div>
+        <p class="eyebrow">Selected projects</p>
+        <h2 id="reel-h" class="display">Landmarks we've <em>lit up</em></h2>
+      </div>
+      <a class="link" href="/projects/">All {projects.length} projects →</a>
+    </div>
+    <div class="feat-grid">
+      {featured.map((p, i) => (
+        <a class:list={['feat', `feat-${i % 4}`]} href={`/projects/${p.id}/`}>
+          <div class="feat-img wipe"><img src={p.data.gallery[0]?.src} srcset={p.data.gallery[0]?.thumb ? `${p.data.gallery[0].thumb} 720w, ${p.data.gallery[0].src} 2000w` : undefined} sizes="(max-width: 760px) 100vw, 60vw" alt={p.data.gallery[0]?.alt} loading="lazy" width="2000" height="1125" /></div>
+          <div class="feat-meta">
+            <h3>{p.data.title}</h3>
+            <p>{[p.data.developer, p.data.location].filter(Boolean).join(' · ')}</p>
+            <span class="feat-go" aria-hidden="true">View project →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section wrap" aria-labelledby="svc-h">
+    <div class="section-head reveal">
+      <p class="eyebrow">What we do</p>
+      <h2 id="svc-h" class="display">Visualisation for every <em>stage of a launch</em></h2>
+    </div>
+    <div class="svc-grid">
+      {services.map((s, i) => (
+        <a class="svc reveal" href={`/${s.slug}/`}>
+          <img src={s.hero.replace('-lg.webp', '-sm.webp')} alt="" loading="lazy" width="720" height="480" />
+          <div class="svc-body">
+            <span class="svc-n">0{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.blurb}</p>
+            <span class="link">Learn more →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- WALKTHROUGHS -->
+  <section class="section wrap" aria-labelledby="wt-h">
+    <div class="section-head reveal">
+      <p class="eyebrow">Cinema for real estate</p>
+      <h2 id="wt-h" class="display">3D walkthroughs that <em>sell the feeling</em></h2>
+      <p class="lead muted">Every film is designed shot by shot, from sunrise aerials to the quiet of a balcony at dusk.</p>
+    </div>
+    <div class="reveal"><Video id={site.showreel.id} title={site.showreel.title} large /></div>
+    <div class="video-grid">
+      {walk.map((v) => <div class="reveal"><Video id={v.id} title={v.title} /></div>)}
+    </div>
+    <p class="center"><a class="link" href="/walkthroughs/">All {allVideos.length} walkthroughs →</a> &nbsp; <a class="link" href={site.social.youtube} target="_blank" rel="noopener">Subscribe on YouTube →</a></p>
+  </section>
+
+  <!-- INTERIORS MOSAIC -->
+  <section class="section interiors" aria-labelledby="int-h">
+    <div class="wrap section-head reveal">
+      <p class="eyebrow">Interiors</p>
+      <h2 id="int-h" class="display">Rooms you can <em>almost touch</em></h2>
+    </div>
+    <div class="mosaic wrap">
+      {mosaic.map((col, ci) => (
+        <div class="mosaic-col" data-speed={[-0.06, 0.08, -0.03][ci]}>
+          {col.map((g) => <img src={g.thumb} alt={g.alt} loading="lazy" width="720" height="480" />)}
+        </div>
+      ))}
+    </div>
+    <p class="center cta-actions"><a class="btn" href="/portfolio/#interior">View all interior renders →</a><a class="btn btn-ghost" href="/3d-interior-rendering-chennai/">Interior rendering service</a></p>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="section clients" aria-labelledby="cl-h">
+    <div class="wrap section-head reveal">
+      <p class="eyebrow">Trusted by</p>
+      <h2 id="cl-h" class="display">Developers &amp; architects <em>we work with</em></h2>
+    </div>
+    <div class="marquees" aria-label="Client and project logos">
+      {[clients.filter((_, i) => i % 2 === 0), clients.filter((_, i) => i % 2 === 1)].map((row, r) => (
+        <div class:list={['marquee', r === 0 ? 'to-right' : 'to-left']}>
+          <div class="marquee-track">
+            {[...row, ...row].map((c, i) => (
+              <span class="logo-tile" aria-hidden={i >= row.length ? 'true' : undefined}>
+                <img src={c.src} alt={i < row.length ? c.name : ''} loading="lazy" width={c.w} height={c.h} style={`--dh:${c.dh}px`} />
+              </span>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+    <p class="center small muted logos-note">Hover over a row to pause it · <a class="link" href="/about/#clients">See every client and project →</a></p>
+  </section>
+
+  <!-- PROCESS + FAQ -->
+  <section class="section wrap two-col" aria-labelledby="faq-h">
+    <div class="reveal">
+      <p class="eyebrow">Working together</p>
+      <h2 class="display">A clear process, <em>on your launch date</em></h2>
+      <ol class="process">
+        <li><b>Brief</b> Share drawings, references and your launch timeline.</li>
+        <li><b>Quote &amp; storyboard</b> Fixed quote, camera angles and storyboard for approval.</li>
+        <li><b>Preview rounds</b> Clay and draft renders for feedback before final lighting.</li>
+        <li><b>Delivery</b> 4K films, print-ready stills and social cut-downs.</li>
+      </ol>
+    </div>
+    <div class="reveal">
+      <h2 id="faq-h" class="h3">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details><summary>{q}</summary><p>{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTA />
+</Base>

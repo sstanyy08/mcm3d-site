@@ -1,0 +1,9 @@
+---
+interface Props { id: string; title: string; large?: boolean }
+const { id, title, large = false } = Astro.props;
+---
+<button class:list={['video', { 'video-lg': large }]} data-yt={id} data-title={title} aria-label={`Play video: ${title}`}>
+  <img src={`https://i.ytimg.com/vi/${id}/${large ? 'maxresdefault' : 'hqdefault'}.jpg`} data-fallback={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt={title} loading="lazy" width="1280" height="720" />
+  <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M8 5v14l11-7z"/></svg></span>
+  <span class="video-title">{title}</span>
+</button>

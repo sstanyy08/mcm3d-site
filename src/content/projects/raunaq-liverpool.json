@@ -1,0 +1,62 @@
+{
+  "title": "Raunaq Liverpool",
+  "developer": "Raunaq Foundation",
+  "type": "Luxury residential",
+  "location": "Madhavaram, Chennai",
+  "category": "Exterior",
+  "featured": true,
+  "order": 0,
+  "youtube": "",
+  "summary": "Raunaq Liverpool in Madhavaram, Chennai, is built around an English lifestyle theme. MCM3D produced the official 4K 3D walkthrough and exterior renders, capturing the project\u2019s detailed fa\u00e7ades and landscape.",
+  "gallery": [
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-07-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-07-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "Raunaq Liverpool exterior render 7 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 2000,
+      "alt": "Raunaq Liverpool exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-02-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Raunaq Liverpool exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-03-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-03-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Raunaq Liverpool exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-04-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-04-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Raunaq Liverpool exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-05-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-05-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "Raunaq Liverpool exterior render 5 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/raunaq-liverpool-exterior-06-lg.webp",
+      "thumb": "/renders/exterior/raunaq-liverpool-exterior-06-sm.webp",
+      "width": 2000,
+      "height": 2000,
+      "alt": "Raunaq Liverpool exterior render 6 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

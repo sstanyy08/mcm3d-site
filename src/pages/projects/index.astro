@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CTA from '../../components/CTA.astro';
+import { getVideos } from '../../scripts/videos';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const vids = await getVideos(projects.map((p) => ({ id: p.id, title: p.data.title })));
+const vidFor = (id: string) => vids.find((v) => v.project === id)?.id ?? '';
+---
+<Base title="Projects | 3D Architectural Visualisation Portfolio | MCM3D Chennai" description={`${projects.length} real estate visualisation projects for Navins, DRA, Raunaq, Sidharth Housing, IJM and more: 3D walkthroughs and photoreal renders by MCM3D, Chennai.`}>
+  <section class="section wrap page-top">
+    <p class="eyebrow">Projects</p>
+    <h1 class="display">Projects we've <em>brought to life</em></h1>
+    <p class="lead muted">Residential towers, villa communities, townships and commercial landmarks for developers and architects in Chennai and beyond.</p>
+  </section>
+  <section class="wrap pgrid">
+    {projects.map((p) => <ProjectCard project={p} video={vidFor(p.id)} />)}
+  </section>
+  <CTA />
+</Base>

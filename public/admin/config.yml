@@ -1,0 +1,73 @@
+# MCM3D content manager (Decap CMS)
+# Log in at https://www.mcm3d.co.in/admin/ with the studio GitHub account.
+# Every "Publish" saves to GitHub; Netlify rebuilds the site in about a minute.
+backend:
+  name: github
+  repo: sstanyy08/mcm3d-site
+  branch: main
+  commit_messages:
+    create: 'Add {{collection}} “{{slug}}”'
+    update: 'Update {{collection}} “{{slug}}”'
+    uploadMedia: 'Upload “{{path}}”'
+
+site_url: https://www.mcm3d.co.in
+display_url: https://www.mcm3d.co.in
+logo_url: /brand/logo.webp
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: projects
+    label: Projects
+    label_singular: Project
+    description: Each project gets its own page at /projects/name/ and appears on the Projects and Portfolio pages.
+    folder: src/content/projects
+    extension: json
+    format: json
+    create: true
+    slug: '{{fields.title}}'
+    sortable_fields: [title, order]
+    summary: '{{title}} — {{developer}}'
+    fields:
+      - { label: Project name, name: title, widget: string }
+      - { label: Developer / client, name: developer, widget: string, required: false }
+      - { label: Project type, name: type, widget: string, hint: 'e.g. High-rise residential, Villas, Township', required: false }
+      - { label: Location, name: location, widget: string, default: Chennai, required: false }
+      - { label: Category, name: category, widget: select, options: [Exterior, Interior, Walkthrough], default: Exterior }
+      - { label: Show on homepage, name: featured, widget: boolean, default: false }
+      - { label: Display order (lower shows first), name: order, widget: number, value_type: int, default: 50 }
+      - { label: YouTube video ID, name: youtube, widget: string, required: false, hint: 'The part after watch?v= in the YouTube link, e.g. Ol5Cub5oNgw' }
+      - { label: Short description, name: summary, widget: text, required: false, hint: '2–3 sentences. Mention the project name, developer and location — this helps Google.' }
+      - label: Images
+        name: gallery
+        widget: list
+        summary: '{{fields.alt}}'
+        hint: The first image is the cover. Drag to reorder.
+        fields:
+          - { label: Image, name: src, widget: image, choose_url: false }
+          - { label: Description (for Google & accessibility), name: alt, widget: string, hint: 'e.g. Raunaq Liverpool twilight entrance view — 3D render by MCM3D' }
+          - { name: thumb, widget: hidden, required: false }
+          - { name: width, widget: hidden, required: false }
+          - { name: height, widget: hidden, required: false }
+
+  - name: videos
+    label: Walkthrough videos
+    description: New public videos on youtube.com/@mcm3d are added to the website automatically every morning. Use this list only to rename a video, link it to a project, or hide it.
+    files:
+      - name: list
+        label: Saved video list
+        file: src/data/videos.json
+        fields:
+          - { name: channelId, widget: hidden }
+          - label: Videos
+            name: videos
+            widget: list
+            summary: '{{fields.title}} ({{fields.date}})'
+            fields:
+              - { label: YouTube video ID, name: id, widget: string }
+              - { label: Title shown on website, name: title, widget: string }
+              - { label: Upload date, name: date, widget: datetime, format: 'YYYY-MM-DD', date_format: 'YYYY-MM-DD', time_format: false }
+              - { label: Length in seconds, name: seconds, widget: number, value_type: int, required: false }
+              - { label: Project page (file name, e.g. raunaq-liverpool), name: project, widget: string, required: false }
+              - { label: Hide from website, name: hidden, widget: boolean, default: false }

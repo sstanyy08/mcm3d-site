@@ -1,0 +1,41 @@
+{
+  "title": "S&P Courtyard",
+  "developer": "S&P Living Spaces",
+  "type": "Residential community",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 30,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/sandp-courtyard-exterior-03-lg.webp",
+      "thumb": "/renders/exterior/sandp-courtyard-exterior-03-sm.webp",
+      "width": 2000,
+      "height": 1125,
+      "alt": "S&P Courtyard exterior render 4 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/sandp-courtyard-aerial-view-lg.webp",
+      "thumb": "/renders/exterior/sandp-courtyard-aerial-view-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "S&P Courtyard aerial view 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/sandp-courtyard-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/sandp-courtyard-exterior-01-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "S&P Courtyard exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/sandp-courtyard-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/sandp-courtyard-exterior-02-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "S&P Courtyard exterior render 3 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import CTA from '../components/CTA.astro';
+import Video from '../components/Video.astro';
+import { services, site } from '../data/site';
+import { serviceCopy } from '../data/serviceCopy';
+import gallery from '../data/gallery.json';
+import { byRank } from '../scripts/rank';
+import logos from '../data/newlogo.json';
+import { getCollection } from 'astro:content';
+import { getVideos } from '../scripts/videos';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { service: s.slug }, props: { s } }));
+}
+const { s } = Astro.props;
+const c = serviceCopy[s.slug];
+const projects = await getCollection('projects');
+
+let images: { src: string; thumb: string; alt: string; w?: number; h?: number }[] = [];
+if (c.gallery.cat === 'exterior') {
+  const all = projects.flatMap((p) => p.data.gallery.map((g) => ({ src: g.src, thumb: g.thumb ?? g.src, alt: g.alt, w: g.width, h: g.height })));
+  images = byRank((c.gallery.match ?? []).map((m) => all.find((g) => g.src.includes(m))).filter(Boolean) as typeof images);
+} else {
+  images = gallery.filter((g) => g.cat === c.gallery.cat && !logos.detailShots.some((d) => g.src.includes(`/${d}-`))).slice(0, 12).map((g) => ({ ...g, w: g.width, h: g.height }));
+}
+const totals = {
+  exterior: projects.reduce((n, p) => n + p.data.gallery.length, 0),
+  interior: gallery.filter((g) => g.cat === 'interior').length,
+  plans: gallery.filter((g) => g.cat === 'plans').length,
+};
+const viewAll = {
+  exterior: { href: '/portfolio/#exterior', label: `View all ${totals.exterior} exterior renders` },
+  interior: { href: '/portfolio/#interior', label: `View all ${totals.interior} interior renders` },
+  plans: { href: '/portfolio/#plans', label: `View all floor plan renderings` },
+}[c.gallery.cat];
+const videos = s.slug.startsWith('3d-walkthrough') ? (await getVideos(projects.map((p) => ({ id: p.id, title: p.data.title })))).filter((v) => v.id !== site.showreel.id).slice(0, 9) : [];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: s.title,
+    serviceType: s.title,
+    description: c.metaDesc,
+    provider: { '@id': `${site.url}/#business` },
+    areaServed: { '@type': 'City', name: 'Chennai' },
+    url: `${site.url}/${s.slug}/`,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: c.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: `${site.url}/services/` },
+      { '@type': 'ListItem', position: 3, name: s.title, item: `${site.url}/${s.slug}/` },
+    ],
+  },
+];
+---
+<Base title={c.metaTitle} description={c.metaDesc} image={s.hero} schema={schema}>
+  <section class="page-hero">
+    <img class="page-hero-img" src={s.hero} srcset={s.hero.endsWith('-lg.webp') ? `${s.hero.replace('-lg.webp', '-sm.webp')} 720w, ${s.hero} 2000w` : undefined} sizes="100vw" alt="" width="2000" height="1125" fetchpriority="high" />
+    <div class="hero-shade"></div>
+    <div class="wrap page-hero-content">
+      <nav class="crumbs small" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/services/">Services</a> / <span>{s.short}</span></nav>
+      <h1 class="display">{c.h1}</h1>
+      <p class="lead">{c.intro}</p>
+      <div class="hero-actions"><a class="btn" href="/contact/">Get a quote</a><a class="btn btn-ghost" href={site.whatsapp} target="_blank" rel="noopener">WhatsApp</a></div>
+    </div>
+  </section>
+
+  <section class="section wrap two-col">
+    <div class="prose">
+      {c.sections.map((x) => (<div class="reveal"><h2 class="h3">{x.h}</h2><p>{x.p}</p></div>))}
+    </div>
+    <aside class="card reveal">
+      <h2 class="h4">What you receive</h2>
+      <ul class="ticks">{c.deliverables.map((d) => <li>{d}</li>)}</ul>
+      <a class="btn btn-block" href="/contact/">Request a quote</a>
+    </aside>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="section wrap">
+      <h2 class="h3 reveal">Recent walkthroughs</h2>
+      <p><a class="btn btn-ghost" href="/walkthroughs/">Watch all walkthrough films →</a></p>
+      <div class="video-grid">{videos.map((v) => <div class="reveal"><Video id={v.id} title={v.title} /></div>)}</div>
+    </section>
+  )}
+
+  {images.length > 0 && (
+    <section class="section wrap">
+      <div class="feat-head reveal"><h2 class="h3" style="margin:0">Selected {s.short.toLowerCase()} work</h2><a class="link" href={viewAll.href}>{viewAll.label} →</a></div>
+      <div class="masonry" data-lightbox-group>
+        {images.map((g) => (
+          <button class:list={["m-item", "reveal"]} data-full={g.src} data-cap={g.alt}><img src={g.thumb} alt={g.alt} loading="lazy" width="720" height="480" /></button>
+        ))}
+      </div>
+      <div class="view-all reveal">
+        <p class="muted">These are just a few highlights. The full portfolio holds {totals.exterior + totals.interior + totals.plans}+ renders across {projects.length} projects.</p>
+        <div class="cta-actions">
+          <a class="btn" href={viewAll.href}>{viewAll.label} →</a>
+          <a class="btn btn-ghost" href="/portfolio/">Browse the full portfolio</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section wrap narrow">
+    <h2 class="h3">Questions</h2>
+    <div class="faq">{c.faqs.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div>
+    <p class="muted small">Other services: {services.filter((x) => x.slug !== s.slug).map((x, i) => <>{i > 0 && ' · '}<a href={`/${x.slug}/`}>{x.title}</a></>)}</p>
+  </section>
+
+  <CTA />
+</Base>

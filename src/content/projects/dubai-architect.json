@@ -1,0 +1,27 @@
+{
+  "title": "Dubai Residential Tower",
+  "developer": "Architect client, Dubai",
+  "type": "High-rise residential",
+  "location": "Dubai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 34,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/dubai-architect-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/dubai-architect-exterior-01-sm.webp",
+      "width": 2000,
+      "height": 2500,
+      "alt": "Dubai Residential Tower exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dubai-architect-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/dubai-architect-exterior-02-sm.webp",
+      "width": 2000,
+      "height": 2500,
+      "alt": "Dubai Residential Tower exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

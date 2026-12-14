@@ -1,0 +1,27 @@
+{
+  "title": "DRA Beena Clover",
+  "developer": "DRA Homes",
+  "type": "Residential apartments",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 51,
+  "youtube": "",
+  "summary": "DRA Beena Clover is a residential project by DRA Homes, Chennai. MCM3D delivered both the 3D walkthrough animation and the image renders for its launch.",
+  "gallery": [
+    {
+      "src": "/renders/exterior/dra-beena-clover-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/dra-beena-clover-exterior-01-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "DRA Beena Clover exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    },
+    {
+      "src": "/renders/exterior/dra-beena-clover-exterior-02-lg.webp",
+      "thumb": "/renders/exterior/dra-beena-clover-exterior-02-sm.webp",
+      "width": 1920,
+      "height": 1080,
+      "alt": "DRA Beena Clover exterior render 2 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}

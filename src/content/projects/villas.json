@@ -1,0 +1,20 @@
+{
+  "title": "Contemporary Villa",
+  "developer": "Private client",
+  "type": "Villa",
+  "location": "Chennai",
+  "category": "Exterior",
+  "featured": false,
+  "order": 57,
+  "youtube": "",
+  "summary": "",
+  "gallery": [
+    {
+      "src": "/renders/exterior/villas-exterior-01-lg.webp",
+      "thumb": "/renders/exterior/villas-exterior-01-sm.webp",
+      "width": 1500,
+      "height": 844,
+      "alt": "Contemporary Villa exterior render 1 \u2013 3D architectural visualisation by MCM3D"
+    }
+  ]
+}
