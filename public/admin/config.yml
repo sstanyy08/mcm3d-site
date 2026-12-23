@@ -71,3 +71,25 @@ collections:
               - { label: Length in seconds, name: seconds, widget: number, value_type: int, required: false }
               - { label: Project page (file name, e.g. raunaq-liverpool), name: project, widget: string, required: false }
               - { label: Hide from website, name: hidden, widget: boolean, default: false }
+
+  - name: gallery
+    label: Portfolio gallery
+    description: Interior renders and 2D/3D floor plans shown on the Portfolio page (exteriors come from Projects). Add an image, pick its type, and Publish.
+    files:
+      - name: images
+        label: Interiors & floor plans
+        file: src/data/gallery.json
+        fields:
+          - label: Images
+            name: images
+            widget: list
+            summary: '{{fields.cat}} — {{fields.label}}'
+            hint: New images show on the website about a minute after you Publish. Plans appear in the order of this list.
+            fields:
+              - { label: Type, name: cat, widget: select, options: [{ label: Floor plan, value: plans }, { label: Interior, value: interior }], default: plans }
+              - { label: Name, name: label, widget: string, hint: 'e.g. Navins Vyakarana Flat B isometric' }
+              - { label: Image, name: src, widget: image, choose_url: false }
+              - { label: Description (for Google & accessibility), name: alt, widget: string, required: false, hint: 'e.g. Navins Vyakarana Flat B 3D isometric floor plan by MCM3D' }
+              - { name: thumb, widget: hidden, required: false }
+              - { name: width, widget: hidden, required: false }
+              - { name: height, widget: hidden, required: false }

@@ -5,7 +5,7 @@ import Video from '../components/Video.astro';
 import CTA from '../components/CTA.astro';
 import { site, services, heroSlides } from '../data/site';
 import clients from '../data/clients.json';
-import gallery from '../data/gallery.json';
+import gallery from '../data/gallery';
 import { getVideos } from '../scripts/videos';
 
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);

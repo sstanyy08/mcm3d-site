@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import CTA from '../components/CTA.astro';
-import gallery from '../data/gallery.json';
+import gallery from '../data/gallery';
 import { img } from '../scripts/img';
 import { byRank, rank } from '../scripts/rank';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
