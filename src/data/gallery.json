@@ -2,6 +2,12 @@
   "images": [
     {
       "cat": "interior",
+      "src": "/uploads/1.jpg",
+      "label": "Navins deck view",
+      "alt": "3D interior render by MCM3D"
+    },
+    {
+      "cat": "interior",
       "label": "Bar Lounge",
       "src": "/renders/interior/bar-lounge-interior-02-lg.webp",
       "thumb": "/renders/interior/bar-lounge-interior-02-sm.webp",
