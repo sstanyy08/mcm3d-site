@@ -90,7 +90,7 @@ const videoSchema = {
           ['3-lighting', 'Dubai residential tower lit in daylight above the city and Palm Jumeirah'],
           ['4-final', 'Final sunset render of the Dubai residential tower by MCM3D'],
         ].map(([n, alt], i) => (
-          <img class={`stage stage-${i + 1}`} src={`/renders/stages/dubai-${n}.webp`} srcset={`/renders/stages/dubai-${n}-sm.webp 900w, /renders/stages/dubai-${n}.webp 2000w`} sizes="100vw" alt={alt} loading="lazy" width="2000" height="1125" />
+          <img class={`stage stage-${i + 1}`} src={`/renders/stages/dubai-${n}.webp`} srcset={`/renders/stages/dubai-${n}-sm.webp 900w, /renders/stages/dubai-${n}.webp 2000w`} sizes="100vw" alt={alt} loading="eager" decoding="async" fetchpriority={i === 0 ? 'auto' : 'low'} width="2000" height="1125" />
         ))}
         <span class="wipe-line" aria-hidden="true"></span>
         <div class="stage-label" aria-hidden="true"><span data-stage-n>01</span><b data-stage-name>Model</b></div>

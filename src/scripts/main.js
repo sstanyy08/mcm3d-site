@@ -114,6 +114,31 @@ if (build) {
   if (reduce) { stages.forEach((s) => (s.style.clipPath = 'none')); steps.forEach((li) => li.classList.add('on')); }
   else ScrollTrigger.create({ trigger: build, start: 'top top', end: 'bottom bottom', scrub: true, onUpdate: (st) => render(st.progress), onRefresh: (st) => render(st.progress) });
   if (!reduce) render(0);
+
+  // First visit: the hidden stages used to be decoded only when they first wiped in, which made the
+  // first pass stutter. Decode all four before the section arrives, then paint them once while it is
+  // still just below the screen, so the GPU already holds every layer when the scroll reaches it.
+  if (!reduce) {
+    let decoded = false, warmed = false;
+    const decodeAll = () => {
+      if (decoded) return; decoded = true;
+      stages.forEach((im) => { im.loading = 'eager'; im.decode?.().catch(() => {}); });
+    };
+    const ready = (im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.addEventListener('load', r, { once: true }); im.addEventListener('error', r, { once: true }); }))
+      .then(() => im.decode?.()).catch(() => {});
+    const warm = () => {
+      if (warmed) return; warmed = true;
+      Promise.all(stages.map(ready)).then(() => {
+        if (build.getBoundingClientRect().top < innerHeight) return; // already on screen: don't flash anything
+        stages.forEach((im) => (im.style.clipPath = 'none'));
+        requestAnimationFrame(() => requestAnimationFrame(() => render(ScrollTrigger.getAll().find((t) => t.trigger === build)?.progress ?? 0)));
+      });
+    };
+    const near = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { decodeAll(); warm(); near.disconnect(); } }), { rootMargin: '0px 0px 250% 0px' });
+    near.observe(build);
+    // also start decoding as soon as the page is idle, so a fast scroll still finds them ready
+    (window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(decodeAll);
+  }
 }
 
 /* featured projects: images unveil with a soft wipe as they enter the screen */
